@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laura Paul, PMP — Senior Technical Project Manager</title>
+<meta name="description" content="Senior Technical Project Manager who diagnoses what's actually broken, builds the system to fix it, and makes sure it stays fixed.">
+<meta property="og:title" content="Laura Paul, PMP — Senior Technical Project Manager">
+<meta property="og:description" content="I diagnose what's actually broken, build the system to fix it, and make sure it never breaks the same way again.">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#F4F5FC;--cream-dark:#E1E5F5;--paper:#FFFFFF;--ink:#0B1030;
+  --terra:#FF5A36;--terra-light:#FF7F5F;--terra-pale:#FFE2DA;
+  --warm-gray:#7A82A6;--warm-mid:#363D66;--gold:#FFC24B;--sage:#12C3A0;--mauve:#7B5CFF;
+  --serif:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;--sans:'DM Sans',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);overflow-x:hidden}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--cream)}::-webkit-scrollbar-thumb{background:var(--terra)}
+section{padding:96px 5%}
+a{color:inherit}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:64px;background:rgba(11,16,48,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(244,245,252,.08);color:var(--cream)}
+.nav-logo{font-family:var(--serif);font-size:17px;letter-spacing:.04em;text-decoration:none}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(244,245,252,.7);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:8px 20px;border:1px solid var(--terra);color:var(--terra);text-decoration:none;transition:all .2s}
+.nav-cta:hover{background:var(--terra);color:#fff}
+
+/* SHARED */
+.label{font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--terra);margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.label::before{content:'';width:24px;height:1px;background:currentColor}
+.title{font-family:var(--serif);font-size:clamp(34px,4vw,54px);font-weight:700;line-height:1.1;margin-bottom:40px}
+.title em{color:var(--terra)}
+.lede{font-family:var(--serif);font-size:clamp(18px,2vw,22px);font-weight:700;line-height:1.6;color:var(--warm-mid);max-width:640px;margin:-16px 0 40px}
+.tag{font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;background:var(--cream-dark);color:var(--warm-mid)}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.btn{padding:14px 30px;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:all .25s;border:1px solid var(--terra);display:inline-block}
+.btn.solid{background:var(--terra);color:#fff}.btn.solid:hover{background:var(--terra-light);border-color:var(--terra-light)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--cream-dark)}.btn.ghost:hover{border-color:var(--ink)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:64px;padding:110px 5% 60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-220px;top:-220px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(255,90,54,.10),transparent 70%);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translate(-60px,50px) scale(1.12)}}
+.eyebrow{font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--terra);margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:'';width:32px;height:1px;background:var(--terra)}
+.hero h1{font-family:var(--serif);font-size:clamp(52px,6.4vw,92px);font-weight:700;line-height:1.02;margin-bottom:14px;opacity:0;animation:fadeUp .9s ease forwards .1s}
+.hero h1 em{font-style:normal}
+.hero-sub{font-size:13px;letter-spacing:.06em;color:var(--warm-gray);margin-bottom:30px;opacity:0;animation:fadeUp .9s ease forwards .3s}
+.hero-quote{font-family:var(--serif);font-size:clamp(19px,2.1vw,25px);font-weight:700;line-height:1.55;color:var(--warm-mid);border-left:2px solid var(--terra);padding-left:22px;margin-bottom:40px;max-width:560px;opacity:0;animation:fadeUp .9s ease forwards .5s}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fadeUp .9s ease forwards .7s}
+
+/* HERO v7: dark aurora */
+.hero{background:var(--ink);color:var(--cream)}
+.hero::before{display:none}
+.aurora{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:float 16s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:520px;height:520px;background:#FF5A36;right:-80px;top:-120px}
+.aurora i:nth-child(2){width:460px;height:460px;background:#7B5CFF;left:-120px;bottom:-140px;animation-duration:20s}
+.aurora i:nth-child(3){width:340px;height:340px;background:#12C3A0;right:30%;bottom:-120px;opacity:.35;animation-duration:24s}
+@keyframes float{to{transform:translate(70px,-50px) scale(1.18)}}
+.gridlines{position:absolute;inset:0;background-image:linear-gradient(rgba(244,245,252,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(244,245,252,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%);pointer-events:none}
+.spot{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,194,75,.16),transparent 65%);pointer-events:none;transform:translate(-50%,-50%);left:70%;top:30%;transition:left .25s,top .25s}
+.hero>div{position:relative;z-index:2}
+.hero>.aurora,.hero>.gridlines,.hero>.spot{position:absolute;z-index:0}
+.hero h1{color:#fff;font-weight:800;letter-spacing:-.03em;opacity:1;animation:none}
+.hero h1 .ch{display:inline-block;opacity:0;transform:translateY(60px) rotate(6deg);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.15s + var(--i)*.05s)}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero h1 em .ch{background:linear-gradient(120deg,#FF5A36,#FFC24B,#FF5A36);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards,shine 4s linear infinite;animation-delay:calc(.15s + var(--i)*.05s),0s}
+@keyframes shine{to{background-position:200% 0}}
+.eyebrow{color:var(--gold)}.eyebrow::before{background:var(--gold)}
+.hero-sub{color:rgba(244,245,252,.6)}
+.rotor{font-family:var(--serif);font-size:clamp(22px,2.6vw,32px);font-weight:600;margin:0 0 26px;opacity:0;animation:fadeUp .9s ease forwards .5s}
+.rotor b{color:var(--terra);display:inline-block;min-width:5.2ch;transition:opacity .35s,transform .35s}
+.rotor b.out{opacity:0;transform:translateY(-10px)}
+.hero-quote{color:rgba(244,245,252,.82)}
+.hero .btn.ghost{color:var(--cream);border-color:rgba(244,245,252,.3)}.hero .btn.ghost:hover{border-color:var(--cream)}
+.hero .stat{background:rgba(244,245,252,.07);border:1px solid rgba(244,245,252,.14);backdrop-filter:blur(8px)}
+.hero .stat .l{color:rgba(244,245,252,.65)}
+.hero .stat .n{color:var(--gold)}
+.hero .stat:hover{border-color:var(--terra);box-shadow:0 0 30px rgba(255,90,54,.25)}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.hero-tiles{animation:fadeUp .9s ease forwards .6s,bob 7s ease-in-out 1.6s infinite}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero-tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;opacity:0;animation:fadeUp .9s ease forwards .6s}
+.stat{background:var(--paper);border:1px solid var(--cream-dark);padding:26px 24px;transition:all .25s}
+.stat:hover{border-color:var(--terra);transform:translateY(-3px)}
+.stat .n{font-family:var(--serif);font-size:clamp(40px,4.4vw,56px);font-weight:700;color:var(--terra);line-height:1}
+.stat .l{font-size:12px;color:var(--warm-gray);margin-top:8px;line-height:1.4}
+
+/* MARQUEE */
+.marquee{background:var(--ink);color:var(--cream);overflow:hidden;white-space:nowrap;padding:18px 0}
+.marquee-track{display:inline-flex;gap:56px;animation:slide 38s linear infinite;padding-left:56px}
+.marquee span{font-family:var(--serif);font-size:22px;font-weight:700;opacity:.85}
+.marquee i{color:var(--gold);font-style:normal;margin-left:56px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ABOUT / PROCESS */
+.about{background:var(--ink);color:var(--cream)}
+.about .label{color:var(--gold)}
+.about-top{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:64px}
+.about h2{font-family:var(--serif);font-size:clamp(34px,4vw,54px);font-weight:700;line-height:1.12}
+.about h2 em{color:var(--gold)}
+.about p{font-size:16px;line-height:1.8;color:rgba(244,245,252,.72)}
+.about p strong{color:var(--cream);font-weight:500}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.steps::before{content:'';position:absolute;top:27px;left:6%;height:1px;width:0;background:var(--gold);transition:width 1.8s ease .3s}
+.steps.in::before{width:88%}
+.step{position:relative;padding-right:20px}
+.step .num{width:54px;height:54px;border-radius:50%;border:1px solid var(--gold);background:var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:24px;color:var(--gold);margin-bottom:18px;position:relative;z-index:1;transition:all .3s}
+.step:hover .num{background:var(--gold);color:var(--ink)}
+.step h3{font-family:var(--serif);font-size:24px;font-weight:600;margin-bottom:6px}
+.step p{font-size:13px;line-height:1.6;color:rgba(244,245,252,.6)}
+
+/* NUMBERS */
+.numbers{background:var(--cream-dark)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.kpi{background:var(--cream);padding:32px 20px;text-align:center;border:1px solid rgba(11,16,48,.06)}
+.kpi .n{font-family:var(--serif);font-size:clamp(44px,5vw,64px);font-weight:700;color:var(--terra);line-height:1}
+.kpi .l{font-size:12px;color:var(--warm-gray);margin-top:10px;letter-spacing:.04em}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.chart{background:var(--cream);padding:32px;border:1px solid rgba(11,16,48,.06)}
+.chart.wide{grid-column:1/-1}
+.chart h3{font-family:var(--serif);font-size:24px;font-weight:600;margin-bottom:4px}
+.chart .sub{font-size:12px;color:var(--warm-gray);margin-bottom:26px}
+.donut-wrap{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.donut{width:190px;height:190px;flex-shrink:0;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:26;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1),opacity .2s}
+.donut-legend{flex:1;min-width:170px;display:flex;flex-direction:column;gap:9px}
+.lg{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--warm-mid);cursor:default;transition:opacity .2s}
+.lg i{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.lg b{margin-left:auto;font-family:var(--serif);font-size:16px;font-weight:600;color:var(--ink)}
+.hbar{display:grid;grid-template-columns:96px 1fr 130px;gap:12px;align-items:center;margin-bottom:16px;font-size:12px;color:var(--warm-mid)}
+.hbar .trk{height:10px;background:var(--cream-dark);position:relative}
+.hbar .fl{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--terra);transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
+.hbar .fl.lite{background:var(--terra-pale)}
+.hbar .fl.top{background:var(--terra)}
+.hbar .v{font-family:var(--serif);font-size:17px;color:var(--ink)}
+.note{font-size:11px;color:var(--warm-gray);margin-top:6px}
+
+/* JOURNEY / GANTT */
+.journey{background:var(--cream)}
+.gantt{overflow-x:auto;padding-bottom:8px}
+.gantt-inner{min-width:720px;position:relative}
+.axis{display:grid;grid-template-columns:190px 1fr;margin-bottom:6px}
+.years{position:relative;height:22px}
+.years span{position:absolute;top:0;font-size:11px;color:var(--warm-gray);transform:translateX(-50%);letter-spacing:.06em}
+.grow{display:grid;grid-template-columns:190px 1fr;align-items:center;width:100%;background:none;border:0;border-top:1px solid var(--cream-dark);text-align:left;cursor:pointer;font-family:inherit;padding:0;color:inherit}
+.grow:hover,.grow.on{background:rgba(255,90,54,.05)}
+.grow .nm{font-size:13px;padding:13px 12px 13px 0;line-height:1.3}
+.grow .nm small{display:block;font-size:10px;color:var(--warm-gray);letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.gtrack{position:relative;height:44px;background-image:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/9 - 1px),rgba(11,16,48,.06) calc(100%/9 - 1px),rgba(11,16,48,.06) calc(100%/9))}
+.gbar{position:absolute;top:12px;height:20px;border-radius:2px;background:var(--terra);width:0;transition:width 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.gbar.sage{background:var(--sage,#8a9a7b)}.gbar.gold{background:var(--gold)}.gbar.ink{background:var(--ink)}
+.grow.on .gbar{box-shadow:0 0 0 3px rgba(255,90,54,.2)}
+.today{position:absolute;top:28px;bottom:0;width:1px;background:var(--terra);z-index:2;pointer-events:none}
+.today::after{content:'Today';position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--terra);letter-spacing:.08em;text-transform:uppercase}
+.detail{margin-top:24px;background:var(--paper);border:1px solid var(--cream-dark);padding:32px;display:grid;grid-template-columns:1fr 1.4fr;gap:32px;min-height:170px}
+.detail h3{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.1}
+.detail .role{font-size:13px;color:var(--terra);font-weight:500;margin:8px 0 4px}
+.detail .when{font-size:12px;color:var(--warm-gray);letter-spacing:.04em}
+.detail ul{list-style:none}
+.detail li{font-size:14px;line-height:1.6;color:var(--warm-mid);padding:8px 0 8px 18px;position:relative;border-bottom:1px solid var(--cream-dark)}
+.detail li:last-child{border:0}
+.detail li::before{content:'';position:absolute;left:0;top:17px;width:6px;height:6px;border-radius:50%;background:var(--terra)}
+.detail.swap{animation:swap .45s ease}
+@keyframes swap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.legend-row{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px;font-size:11px;color:var(--warm-gray)}
+.legend-row i{display:inline-block;width:12px;height:8px;margin-right:6px;border-radius:1px}
+
+/* WORK CARDS */
+.work{background:var(--cream-dark)}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wc{background:var(--paper);padding:36px;border:1px solid rgba(11,16,48,.05);position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.wc:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(11,16,48,.35)}
+.wc::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--terra);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.wc:hover::after{transform:scaleX(1)}
+.wc.full{grid-column:1/-1}
+.wc-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.wc-ind{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);font-weight:500}
+.wc-date{font-size:11px;color:var(--warm-gray);letter-spacing:.06em}
+.wc h3{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.15;margin-bottom:20px}
+.viz{background:var(--cream);padding:20px;margin-bottom:22px;min-height:112px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.vrow{flex:1;min-width:170px}
+.vrow label{display:block;font-size:11px;color:var(--warm-gray);margin-bottom:5px;letter-spacing:.04em}
+.vtrk{height:12px;background:var(--cream-dark);margin-bottom:12px;position:relative}
+.vtrk i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--warm-gray);transition:width 1.2s cubic-bezier(.2,.7,.2,1) .2s}
+.vtrk i.hot{background:var(--terra)}
+.ring{width:96px;height:96px;flex-shrink:0;position:relative}
+.ring svg{transform:rotate(-90deg);width:100%;height:100%}
+.ring circle{fill:none;stroke-width:9}
+.ring .bg{stroke:var(--cream-dark)}
+.ring .fg{stroke:var(--terra);stroke-linecap:round;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset 1.5s cubic-bezier(.2,.7,.2,1) .3s}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:26px;font-weight:600}
+.sqs{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;flex:1;min-width:220px}
+.sqs i{aspect-ratio:1;background:var(--cream-dark);border-radius:2px;transition:background .3s;transition-delay:var(--d,0s)}
+.sqs.go i{background:var(--terra)}
+.dots{display:flex;gap:8px;flex-wrap:wrap}
+.dots i{width:18px;height:18px;border-radius:50%;background:var(--cream-dark);transform:scale(.4);transition:all .4s;transition-delay:var(--d,0s)}
+.dots.go i{background:var(--terra);transform:none}
+.dots.go i.dim{background:var(--terra-pale)}
+.cols{display:flex;align-items:flex-end;gap:5px;height:64px;flex:1;min-width:220px}
+.cols i{flex:1;background:var(--terra);height:4px;border-radius:2px 2px 0 0;transition:height .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.wsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:22px}
+.wsteps b{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);margin-bottom:5px}
+.wsteps p{font-size:13px;line-height:1.55;color:var(--warm-mid)}
+.wstats{display:flex;gap:30px;flex-wrap:wrap;margin-bottom:18px;padding-top:18px;border-top:1px solid var(--cream-dark)}
+.wstats .n{font-family:var(--serif);font-size:32px;font-weight:700;color:var(--terra);line-height:1;display:block}
+.wstats .l{font-size:11px;color:var(--warm-gray);letter-spacing:.04em;margin-top:4px;display:block}
+details.more{margin:6px 0 18px}
+details.more summary{cursor:pointer;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);list-style:none;display:inline-flex;align-items:center;gap:8px}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:'+';font-size:16px;transition:transform .3s}
+details.more[open] summary::after{transform:rotate(45deg)}
+details.more ul{list-style:none;margin-top:12px;animation:swap .4s ease}
+details.more li{font-size:13px;line-height:1.6;color:var(--warm-mid);padding:7px 0 7px 16px;position:relative}
+details.more li::before{content:'';position:absolute;left:0;top:15px;width:5px;height:5px;background:var(--terra);border-radius:50%}
+
+/* SUPPORTING */
+.sub-head{margin:64px 0 24px}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sc{background:var(--paper);padding:26px;border:1px solid rgba(11,16,48,.05);transition:all .3s}
+.sc:hover{transform:translateY(-4px);border-color:var(--terra)}
+.sc .glyph{width:34px;height:34px;border-radius:50%;margin-bottom:16px;display:block}
+.sc .ind{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);font-weight:500;margin-bottom:6px}
+.sc h4{font-family:var(--serif);font-size:22px;font-weight:600;margin-bottom:8px;line-height:1.2}
+.sc p{font-size:13px;line-height:1.6;color:var(--warm-gray);margin-bottom:14px}
+
+/* AI */
+.ai{background:var(--cream)}
+.live{background:var(--ink);padding:14px;margin-bottom:16px}
+.live-bar{display:flex;align-items:center;gap:8px;padding:2px 4px 12px}
+.live-bar i{width:10px;height:10px;border-radius:50%;background:#39407A}
+.live-bar .url{margin-left:12px;flex:1;font-size:11px;color:rgba(244,245,252,.55);background:rgba(244,245,252,.07);padding:5px 12px;border-radius:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live-bar a{font-size:11px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.live-frame{position:relative;background:#141B45}.live-frame .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(244,245,252,.5);font-size:13px;letter-spacing:.14em;text-transform:uppercase}.live-frame.crop{height:400px;overflow:hidden}.live-frame.crop iframe{height:900px;pointer-events:none}.cover{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:22px;background:linear-gradient(to bottom,transparent 55%,rgba(11,16,48,.88));text-decoration:none}.cover span{background:var(--terra);color:#fff;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:12px 22px;transition:transform .2s}.cover:hover span{transform:translateY(-3px)}
+.live iframe{position:relative;width:100%;height:560px;border:0;background:transparent;display:block}
+.pulse{width:8px;height:8px;border-radius:50%;background:#5fd38a;display:inline-block;margin-right:6px;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.live-meta{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;margin-bottom:16px;background:var(--paper);padding:28px;border:1px solid rgba(11,16,48,.05)}
+.live-meta h3{font-family:var(--serif);font-size:30px;font-weight:600;margin-bottom:8px}
+.live-meta p{font-size:14px;line-height:1.65;color:var(--warm-mid);margin-bottom:14px}
+.tiles{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-bottom:14px}
+.tiles span{aspect-ratio:1;border-radius:2px;display:block;opacity:0;transform:scale(.5);transition:all .35s;transition-delay:var(--d,0s)}
+.tiles.in span{opacity:1;transform:none}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mini div{background:var(--cream);padding:16px 10px;text-align:center}
+.mini .n{font-family:var(--serif);font-size:30px;color:var(--terra);line-height:1;display:block}
+.mini .l{font-size:10px;color:var(--warm-gray);letter-spacing:.06em;margin-top:6px;display:block}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:20px}
+.flow span.s{font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border:1px solid var(--terra);color:var(--terra);background:var(--paper)}
+.flow span.a{color:var(--warm-gray);animation:nudge 1.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes nudge{50%{transform:translateX(5px);color:var(--terra)}}
+.feat{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.feat span{font-size:11px;padding:7px 12px;border:1px solid var(--cream-dark);background:var(--cream);color:var(--warm-mid);transition:all .2s}
+.feat span:hover{border-color:var(--terra);color:var(--terra)}
+.ai-card{background:var(--paper);padding:34px;border:1px solid rgba(11,16,48,.05)}
+.ai-card h3{font-family:var(--serif);font-size:28px;font-weight:600;margin:6px 0 12px;line-height:1.15}
+.ai-card p{font-size:13.5px;line-height:1.65;color:var(--warm-mid);margin-bottom:18px}
+
+
+.tagnote{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.ag-body{background:#141B45;padding:26px;color:var(--cream);min-height:280px}
+.ag-tabs{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.ag-tabs button{font:inherit;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:9px 16px;background:transparent;border:1px solid rgba(244,245,252,.25);color:rgba(244,245,252,.7);cursor:pointer;transition:all .2s}
+.ag-tabs button.on,.ag-tabs button:hover{background:var(--terra);border-color:var(--terra);color:#fff}
+.ag-pane{display:none}.ag-pane.on{display:block;animation:fadeup .5s}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}}
+.ag-stats.three{grid-template-columns:repeat(3,1fr)}.ag-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.ag-stats div{background:rgba(244,245,252,.06);padding:20px;text-align:center}
+.ag-stats .n{font-family:var(--serif);font-size:48px;color:var(--gold);display:block;line-height:1}
+.ag-stats .l{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(244,245,252,.6);margin-top:8px;display:block}
+.ag-bars label{display:block;font-size:11px;color:rgba(244,245,252,.65);margin:10px 0 6px}
+.vt{height:12px;background:rgba(244,245,252,.1)}.vt i{display:block;height:100%;width:0;background:#5fd38a;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}.vt i.sm{background:var(--gold)}
+.ring{position:relative;width:150px;height:150px;margin:0 auto 14px}.ring .rg{transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)}
+.rc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.rc b{font-family:var(--serif);font-size:42px;font-weight:600;line-height:1}.rc span{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:rgba(244,245,252,.6);text-align:center;max-width:90px}
+.ag-note{font-size:13px;color:rgba(244,245,252,.7);text-align:center;max-width:460px;margin:0 auto;line-height:1.6}
+.kan{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}.kan div{background:rgba(244,245,252,.06);padding:12px;min-height:130px}.kan b{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.kan i{display:block;height:22px;background:rgba(244,245,252,.14);margin-bottom:6px;border-left:3px solid var(--terra);animation:slidein .6s both}.kan div:nth-child(3) i{border-color:#5fd38a}.kan i:nth-child(3){animation-delay:.15s}.kan i:nth-child(4){animation-delay:.3s}
+@keyframes slidein{from{opacity:0;transform:translateX(-14px)}}
+.flow span.s{transition:all .3s}.flow span.s.on{background:var(--terra);color:#fff;transform:translateY(-2px)}
+.jb-status{font-size:11px;letter-spacing:.08em;color:var(--warm-gray);margin:-6px 0 18px;min-height:16px;font-family:ui-monospace,Menlo,monospace}.jb-status:before{content:"> ";color:var(--terra)}
+@media(max-width:900px){.terms{grid-template-columns:1fr}.ag-stats.three{grid-template-columns:1fr}.kan{grid-template-columns:1fr 1fr}.ag-stats .n{font-size:38px}}
+
+/* IMPACT */
+.impact{background:var(--ink);color:var(--cream)}
+.impact .label{color:var(--gold)}.impact .title{color:var(--cream)}.impact .title em{color:var(--gold)}
+.igrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ic{border:1px solid rgba(244,245,252,.14);padding:34px;transition:all .3s}
+.ic:hover{border-color:var(--gold);transform:translateY(-4px)}
+.ic .sym{font-size:26px;color:var(--gold);margin-bottom:18px;display:block}
+.ic h3{font-family:var(--serif);font-size:26px;font-weight:600;margin-bottom:4px}
+.ic .sb{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.ic p{font-size:13.5px;line-height:1.7;color:rgba(244,245,252,.66)}
+.ic .row{display:flex;gap:26px;margin-top:22px;flex-wrap:wrap}
+.ic .n{font-family:var(--serif);font-size:38px;font-weight:700;color:var(--gold);line-height:1;display:block}
+.ic .l{font-size:11px;color:rgba(244,245,252,.5);margin-top:5px;display:block}
+
+/* SKILLS */
+.skills{background:var(--cream)}
+.sk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 32px}
+.sk h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);font-weight:500;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--cream-dark)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:12.5px;padding:8px 14px;border:1px solid var(--cream-dark);background:var(--paper);color:var(--warm-mid);transition:all .25s;opacity:0;transform:translateY(10px)}
+.chips.in .chip{opacity:1;transform:none;transition-delay:var(--d,0s)}
+.chip:hover{background:var(--terra);color:#fff;border-color:var(--terra);transform:translateY(-2px)}
+
+/* EDUCATION */
+.edu{background:var(--cream-dark)}
+.edu-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px}
+.prog{background:var(--cream);padding:28px;margin-bottom:16px}
+.prog h3{font-family:var(--serif);font-size:24px;font-weight:600}
+.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.terms div{background:var(--paper);padding:12px}.terms b{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin-bottom:6px}.terms span{display:block;font-size:11.5px;line-height:1.4;color:var(--warm-mid);margin-bottom:4px}.gpa{margin-top:12px;font-size:12px;color:var(--warm-gray)}
+.prog .sm{font-size:12px;color:var(--warm-gray);margin:4px 0 18px}
+.ptrk{height:10px;background:var(--cream-dark);position:relative}
+.ptrk i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--terra);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.pmeta{display:flex;justify-content:space-between;font-size:11px;color:var(--warm-gray);margin-top:8px}
+.cert{display:flex;align-items:center;gap:14px;background:var(--cream);padding:14px 18px;margin-bottom:10px;font-size:13px;color:var(--warm-mid);border:1px solid transparent;transition:all .25s}
+.cert:hover{border-color:var(--terra);transform:translateX(4px)}
+.cert::before{content:'✓';width:26px;height:26px;border-radius:50%;background:var(--terra-pale);color:var(--terra);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.cert small{margin-left:auto;font-size:11px;color:var(--warm-gray)}
+
+/* CTA + CONTACT */
+.cta{background:var(--terra);padding:72px 5%;display:flex;justify-content:space-between;align-items:center;gap:32px}
+.cta h2{font-family:var(--serif);font-size:clamp(32px,4vw,52px);font-weight:700;color:#fff;line-height:1.1}
+.cta em{font-style:italic}
+.btn-w{padding:16px 38px;background:#fff;color:var(--terra);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background .2s}
+.btn-w:hover{background:var(--cream)}
+.contact{background:var(--ink);text-align:center;padding:96px 5%}
+.contact .label{justify-content:center;color:var(--gold)}
+.contact h2{font-family:var(--serif);font-size:clamp(40px,5vw,72px);font-weight:700;color:var(--cream);line-height:1.1;margin-bottom:16px}
+.contact h2 em{color:var(--gold)}
+.contact p{font-size:16px;color:rgba(244,245,252,.55);max-width:480px;margin:0 auto 48px;line-height:1.7}
+.clinks{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+.cl{padding:16px 38px;border:1px solid rgba(244,245,252,.2);color:var(--cream);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:all .2s}
+.cl:hover{border-color:var(--gold);color:var(--gold)}
+.cl.p{background:var(--terra);border-color:var(--terra)}.cl.p:hover{background:var(--terra-light);border-color:var(--terra-light);color:#fff}
+footer{background:var(--ink);border-top:1px solid rgba(244,245,252,.08);padding:28px 5%;display:flex;justify-content:space-between;font-size:12px;color:rgba(244,245,252,.35)}
+footer .fn{font-family:var(--serif);font-size:16px}
+
+@media(max-width:900px){
+  section{padding:72px 5%}
+  .hero,.about-top,.charts,.edu-grid,.live-meta,.agrid,.wgrid,.detail{grid-template-columns:1fr}
+  .hero{gap:40px;padding-top:96px}
+  .nav-links{display:none}
+  .steps{grid-template-columns:1fr 1fr;gap:32px 16px}.steps::before{display:none}
+  .kpis{grid-template-columns:1fr 1fr}
+  .sgrid,.igrid,.sk-grid{grid-template-columns:1fr}
+  .wsteps{grid-template-columns:1fr}
+  .wc{padding:26px 22px}
+  .live-frame.crop{height:320px}.live iframe{height:440px}
+  .cta{flex-direction:column;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal,.hero h1,.hero-sub,.hero-quote,.hero-cta,.hero-tiles{opacity:1!important;transform:none!important}
+  .marquee-track{transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top" class="nav-logo">Laura Paul, PMP</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#ai">AI</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="gridlines" aria-hidden="true"></div><div class="spot" id="spot" aria-hidden="true"></div>
+  <div>
+    <div class="eyebrow">Senior Technical Project Manager</div>
+    <h1>Laura <em>Paul</em></h1>
+    <div class="rotor">I <b id="rot">diagnose</b> what's broken.</div>
+    <p class="hero-sub">PMP Certified &nbsp;·&nbsp; Florida, USA &nbsp;·&nbsp; Open to Opportunities</p>
+    <blockquote class="hero-quote">I don't just manage projects. I diagnose what's actually broken, build the system to fix it, and make sure it never breaks the same way again.</blockquote>
+    <div class="hero-cta">
+      <a href="#work" class="btn solid">View My Work</a>
+      <a href="#resume" class="btn ghost">View Resume</a>
+    </div>
+  </div>
+  <div class="hero-tiles">
+    <div class="stat"><div class="n" data-count="7" data-suffix="+">0</div><div class="l">Years in project management</div></div>
+    <div class="stat"><div class="n" data-count="97" data-suffix="%">0</div><div class="l">Contract completion rate at Forbes</div></div>
+    <div class="stat"><div class="n" data-count="20">0</div><div class="l">Departments migrated at Stanford</div></div>
+    <div class="stat"><div class="n" data-count="16">0</div><div class="l">Workstreams in one QGenda rollout</div></div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee"></div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="label">About</div>
+  <div class="about-top">
+    <h2 class="reveal">The person you call when <em>something is broken</em> and needs to stay fixed.</h2>
+    <p class="reveal" style="--d:.15s">I'm a PMP-certified project manager with 7+ years across healthcare tech, EdTech, financial services, media, and agencies. I started as a <strong>K-12 educator</strong>, which is why I can turn complex technical work into something every stakeholder can act on. Now I'm finishing my <strong>MBA at USF</strong> and building AI tools that do the work.</p>
+  </div>
+  <div class="steps reveal" id="steps">
+    <div class="step"><div class="num">1</div><h3>Diagnose</h3><p>Find the real issue behind the symptom.</p></div>
+    <div class="step"><div class="num">2</div><h3>Design</h3><p>Build the plan and the system to fix it.</p></div>
+    <div class="step"><div class="num">3</div><h3>Deploy</h3><p>Put the right people in place to run it.</p></div>
+    <div class="step"><div class="num">4</div><h3>Sustain</h3><p>Make sure it never breaks the same way again.</p></div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="numbers" id="numbers">
+  <div class="label">By The Numbers</div>
+  <h2 class="title">The work, <em>quantified</em></h2>
+  <div class="kpis">
+    <div class="kpi reveal"><div class="n" data-count="5" data-prefix="$" data-suffix="M+">0</div><div class="l">Estimated project value managed</div></div>
+    <div class="kpi reveal" style="--d:.08s"><div class="n" data-count="7">0</div><div class="l">Contract engagements since 2021</div></div>
+    <div class="kpi reveal" style="--d:.16s"><div class="n" data-count="8" data-suffix="+">0</div><div class="l">Industries served</div></div>
+    <div class="kpi reveal" style="--d:.24s"><div class="n" data-count="30" data-suffix="">0</div><div class="l">Most campaigns run at once</div></div>
+  </div>
+  <div class="charts">
+    <div class="chart reveal">
+      <h3>Industry mix</h3>
+      <div class="sub">Approximate share of my engagements</div>
+      <div class="donut-wrap">
+        <svg class="donut" viewBox="0 0 200 200" id="donut" role="img" aria-label="Donut chart of industry mix"></svg>
+        <div class="donut-legend" id="donut-legend"></div>
+      </div>
+    </div>
+    <div class="chart reveal" style="--d:.1s">
+      <h3>Estimated value by engagement</h3>
+      <div class="sub">Campaign, migration, and contract value I managed</div>
+      <div id="value-bars"></div>
+      <div class="note">Estimates. Edelman: roughly five large campaigns. Stanford: 20 departments at $50K+ each. QGenda: contract value sold.</div>
+    </div>
+    <div class="chart wide reveal">
+      <h3>Scale of work, at a glance</h3>
+      <div class="sub">The most I handled at one time on each engagement</div>
+      <div id="scale-bars"></div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="journey" id="journey">
+  <div class="label">Journey</div>
+  <h2 class="title">Where I've <em>done the work</em></h2>
+  <p class="lede">Tap any role to see what I did there.</p>
+  <div class="gantt reveal">
+    <div class="gantt-inner" id="gantt">
+      <div class="axis"><div></div><div class="years" id="years"></div></div>
+    </div>
+  </div>
+  <div class="legend-row"><span><i style="background:var(--terra)"></i>Contract roles</span><span><i style="background:var(--gold)"></i>Founder work</span><span><i style="background:var(--ink)"></i>Education</span></div>
+  <div class="detail" id="detail" aria-live="polite"></div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="work">
+  <div class="label">Featured Work</div>
+  <h2 class="title">Projects that <em>moved the needle</em></h2>
+
+  <div class="wgrid">
+
+    <article class="wc full reveal">
+      <div class="wc-head"><span class="wc-ind">Healthcare SaaS · QGenda</span><span class="wc-date">Sep 2025 – Feb 2026</span></div>
+      <h3>Enterprise SaaS Implementations</h3>
+      <div class="viz" data-viz>
+        <div class="cols" id="cols-qgenda"></div>
+        <div style="min-width:150px"><div style="font-family:var(--serif);font-size:44px;color:var(--terra);line-height:1">16</div><div class="note">workstreams in the largest rollout</div></div>
+      </div>
+      <div class="wsteps">
+        <div><b>Diagnosed</b><p>Multi-site healthcare organizations needed a complex scheduling platform live inside tight windows.</p></div>
+        <div><b>Built</b><p>A full lifecycle from kickoff to go-live and two weeks of hypercare, tracked in Salesforce TaskRay.</p></div>
+        <div><b>Delivered</b><p>Rollouts for 1,000+ users, with ERP and timekeeping integrations working cleanly.</p></div>
+      </div>
+      <div class="wstats">
+        <div><span class="n" data-count="16">0</span><span class="l">Max workstreams</span></div>
+        <div><span class="n" data-count="1000" data-suffix="+">0</span><span class="l">Users per rollout</span></div>
+        <div><span class="n">~$1M</span><span class="l">Contract value managed</span></div>
+      </div>
+      <details class="more"><summary>Full story</summary><ul>
+        <li>Directed Implementation Consultants, Solutions Architects, and Technical Account Managers.</li>
+        <li>Kept RAID logs and ran proactive risk mitigation.</li>
+        <li>Reported project health, milestones, resource use, and burn rate to executives.</li>
+      </ul></details>
+      <div class="tags"><span class="tag">Salesforce TaskRay</span><span class="tag">ERP Integration</span><span class="tag">RAID Logs</span><span class="tag">Hypercare</span></div>
+    </article>
+
+    <article class="wc reveal">
+      <div class="wc-head"><span class="wc-ind">Media & Publishing · Forbes</span><span class="wc-date">Mar – May 2025</span></div>
+      <h3>Contract Workflow Automation</h3>
+      <div class="viz" data-viz>
+        <div class="vrow">
+          <label>First-week completion, before</label><div class="vtrk"><i data-w="40"></i></div>
+          <label>First-week completion, after</label><div class="vtrk"><i class="hot" data-w="80"></i></div>
+        </div>
+        <div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42" data-ring="97"/></svg><b>97%</b></div>
+      </div>
+      <div class="wsteps">
+        <div><b>Diagnosed</b><p>The real blocker wasn't speed. DocuSign, Salesforce, and SharePoint weren't working together.</p></div>
+        <div><b>Built</b><p>An automated bulk workflow and a weekly tracking system, from scratch.</p></div>
+        <div><b>Delivered</b><p>Timeline cut by 50% and an 80% efficiency gain, proven in an ROI case with Finance.</p></div>
+      </div>
+      <div class="wstats">
+        <div><span class="n" data-count="97" data-suffix="%">0</span><span class="l">Completion rate</span></div>
+        <div><span class="n" data-count="2000" data-suffix="+">0</span><span class="l">Contributors</span></div>
+        <div><span class="n" data-count="50" data-suffix="%">0</span><span class="l">Shorter timeline</span></div>
+      </div>
+      <details class="more"><summary>Full story</summary><ul>
+        <li>Partnered with Finance on an ROI analysis and executive presentation that justified continued investment.</li>
+        <li>Worked with the product team to restore broken system functionality and keep the project on schedule.</li>
+        <li>Led change management: process documentation, communication plans, and training.</li>
+      </ul></details>
+      <div class="tags"><span class="tag">DocuSign</span><span class="tag">Salesforce</span><span class="tag">SharePoint</span><span class="tag">Change Management</span></div>
+    </article>
+
+    <article class="wc reveal" style="--d:.1s">
+      <div class="wc-head"><span class="wc-ind">Healthcare Tech · Stanford</span><span class="wc-date">Nov 2022 – Jul 2023</span></div>
+      <h3>Avaya to Cisco UCCE Migration</h3>
+      <div class="viz" data-viz>
+        <div class="sqs" id="sq-stanford"></div>
+      </div>
+      <div class="wsteps">
+        <div><b>Diagnosed</b><p>Legacy Avaya phone systems across university departments needed a safe move to the cloud.</p></div>
+        <div><b>Built</b><p>A phased plan from requirements through testing, deployment, and hypercare.</p></div>
+        <div><b>Delivered</b><p>20 department migrations, all on time, with minimal business disruption.</p></div>
+      </div>
+      <div class="wstats">
+        <div><span class="n" data-count="20">0</span><span class="l">Departments migrated</span></div>
+        <div><span class="n" data-count="1" data-prefix="$" data-suffix="M+">0</span><span class="l">Program value</span></div>
+        <div><span class="n">$50K+</span><span class="l">Per department</span></div>
+      </div>
+      <details class="more"><summary>Full story</summary><ul>
+        <li>Coordinated infrastructure upgrades, network configuration, and security requirements.</li>
+        <li>Tracked dependencies and milestones across multiple vendors in Smartsheet.</li>
+        <li>Ran an 8-phase method: kickoff, design, build, testing, UAT, training, cutover, hypercare.</li>
+      </ul></details>
+      <div class="tags"><span class="tag">Cisco UCCE</span><span class="tag">Avaya</span><span class="tag">Smartsheet</span><span class="tag">UAT</span></div>
+    </article>
+
+    <article class="wc reveal">
+      <div class="wc-head"><span class="wc-ind">Financial Services · Edelman Financial Engines</span><span class="wc-date">Sep 2023 – Aug 2024</span></div>
+      <h3>PMO Agile Triage Initiative</h3>
+      <div class="viz" data-viz>
+        <div class="vrow">
+          <label>Simple requests on full waterfall: about 12 weeks</label><div class="vtrk"><i data-w="100"></i></div>
+          <label>Sprint-eligible requests on the new track</label><div class="vtrk"><i class="hot" data-w="34"></i></div>
+          <div class="note" style="margin:0">Illustrative, not to scale.</div>
+        </div>
+      </div>
+      <div class="wsteps">
+        <div><b>Diagnosed</b><p>An email, a logo, and a landing page each took about 12 weeks. The process, not the work, was the problem.</p></div>
+        <div><b>Built</b><p>Criteria to sort sprint work from true waterfall projects, then trained the marketing teams.</p></div>
+        <div><b>Delivered</b><p>A faster path for simple work, while running 25–30 campaigns at once.</p></div>
+      </div>
+      <div class="wstats">
+        <div><span class="n" data-count="30" data-prefix="25–">0</span><span class="l">Campaigns at once</span></div>
+        <div><span class="n" data-count="7" data-suffix="+">0</span><span class="l">Team members led</span></div>
+      </div>
+      <details class="more"><summary>Full story</summary><ul>
+        <li>Coordinated creative systems and technical channel deployment across CMS, email, CRM, and digital signage.</li>
+        <li>Led marketing managers, creative directors, IT, compliance, and QA.</li>
+        <li>Kept campaigns on track with weekly status updates and RAID logs.</li>
+      </ul></details>
+      <div class="tags"><span class="tag">Agile</span><span class="tag">Waterfall</span><span class="tag">Process Design</span><span class="tag">Training</span></div>
+    </article>
+
+    <article class="wc reveal" style="--d:.1s">
+      <div class="wc-head"><span class="wc-ind">EdTech · Florida Virtual School</span><span class="wc-date">Dec 2023 – Jun 2024</span></div>
+      <h3>Enterprise PMO: Chatbot and Open Enrollment</h3>
+      <div class="viz" data-viz>
+        <div style="flex:1;min-width:200px">
+          <div class="dots" id="dots-flvs"></div>
+          <div class="note">8–10 projects running at once</div>
+        </div>
+        <div class="tags" style="flex:1;min-width:160px"><span class="tag">Salesforce</span><span class="tag">Workday</span><span class="tag">Microsoft</span></div>
+      </div>
+      <div class="wsteps">
+        <div><b>Diagnosed</b><p>Many departments competing for the same analysts and developers, with no clear way to prioritize.</p></div>
+        <div><b>Built</b><p>PMO charters, RAID logs, executive dashboards, and sprints in Azure DevOps.</p></div>
+        <div><b>Delivered</b><p>A Microsoft AI chatbot and Workday Open Enrollment, both with a vendor.</p></div>
+      </div>
+      <div class="wstats">
+        <div><span class="n" data-count="10" data-prefix="8–">0</span><span class="l">Concurrent projects</span></div>
+        <div><span class="n" data-count="2">0</span><span class="l">Major go-lives</span></div>
+      </div>
+      <details class="more"><summary>Full story</summary><ul>
+        <li>Took the AI chatbot from technical testing and security review to production go-live.</li>
+        <li>Partnered with IT security on data privacy and performance requirements.</li>
+        <li>Used ServiceNow for tracking, resource planning, and service delivery alignment.</li>
+      </ul></details>
+      <div class="tags"><span class="tag">Azure DevOps</span><span class="tag">ServiceNow</span><span class="tag">Scrum</span><span class="tag">Vendor Management</span></div>
+    </article>
+
+  </div>
+
+  <div class="sub-head"><div class="label">Supporting Work</div><h3 style="font-family:var(--serif);font-size:30px;font-weight:300">Range across <em style="color:var(--terra)">industries and disciplines</em></h3></div>
+  <div class="sgrid">
+    <div class="sc reveal"><span class="glyph" style="background:var(--terra)"></span><div class="ind">Web · KHM Agency (formerly Madden Media)</div><h4>Destination Website Rebuilds</h4><p>Managed 5+ concurrent redesigns for tourism organizations with 50K–200K annual digital visitors. Scoped four website builds totaling $395K+ in proposed project value: a $177K county site, a $103K tourism board site, a $63K health clinic rebuild, and $51K of web work for a county tourism account.</p><div class="tags"><span class="tag">Asana</span><span class="tag">Go-live</span></div></div>
+    <div class="sc reveal" style="--d:.08s"><span class="glyph" style="background:var(--sage)"></span><div class="ind">Biotech · Nautilus via SMASH</div><h4>Data Visualization Dashboards</h4><p>Led a 4-week design sprint. The dashboards were adopted by R&D and Engineering teams.</p><div class="tags"><span class="tag">Mode</span><span class="tag">SQL</span><span class="tag">Figma</span></div></div>
+    <div class="sc reveal" style="--d:.16s"><span class="glyph" style="background:var(--mauve)"></span><div class="ind">Fintech · IDEO CoLab via SMASH</div><h4>FinanceIt Mobile App</h4><p>Led 4 UX/UI interns through a design sprint to prototype a college-financing app.</p><div class="tags"><span class="tag">Design Sprint</span><span class="tag">User Testing</span></div></div>
+    <div class="sc reveal"><span class="glyph" style="background:var(--gold)"></span><div class="ind">Events · RenderATL 2024</div><h4>Conference Experience Design</h4><p>Solved wayfinding for 3,000+ attendees with signage and branded photo moments. Contracted through Hank Design Studio.</p><div class="tags"><span class="tag">Event PM</span><span class="tag">Brand</span></div></div>
+    <div class="sc reveal" style="--d:.08s"><span class="glyph" style="background:var(--warm-mid)"></span><div class="ind">Retail · La Vita Alche</div><h4>Online Boutique Launch</h4><p>Built SOPs, a 21-day social rollout, and the e-commerce site, from zero to launched.</p><div class="tags"><span class="tag">SOPs</span><span class="tag">Launch</span></div></div>
+    <div class="sc reveal" style="--d:.16s"><span class="glyph" style="background:var(--terra-light)"></span><div class="ind">Hospitality · NuLyf Lounge</div><h4>Pre-Launch Marketing Plan</h4><p>Delivered brand strategy, SWOT, target market, and an influencer timeline.</p><div class="tags"><span class="tag">Strategy</span><span class="tag">Social</span></div></div>
+  </div>
+</section>
+
+<!-- AI -->
+<section class="ai" id="ai">
+  <div class="label">AI & Automation</div>
+  <h2 class="title">Building agents that <em>do the work</em></h2>
+  <p class="lede">I build with Claude Code, then run what I build like any other project: a clear problem, a defined scope, and a way to see exactly what it's doing.</p>
+
+  <div class="live reveal">
+    <div class="live-bar"><i></i><i></i><i></i><span class="url"><span class="pulse"></span>lpaul243.github.io/covid-life-dashboard</span><a href="https://lpaul243.github.io/covid-life-dashboard/" target="_blank" rel="noopener">Open full ↗</a></div>
+    <div class="live-frame crop"><div class="ph">Loading live dashboard…</div><iframe src="https://lpaul243.github.io/covid-life-dashboard/" title="COVID Life Dashboard preview" loading="lazy" tabindex="-1"></iframe><a class="cover" href="https://lpaul243.github.io/covid-life-dashboard/" target="_blank" rel="noopener"><span>Open the full dashboard ↗</span></a></div>
+  </div>
+  <div class="live-meta reveal">
+    <div>
+      <div class="wc-ind">Data Analytics · USF Muma College of Business</div>
+      <h3>COVID Life Dashboard</h3>
+      <p>How jobs, prices, paychecks, home prices, and deaths changed across all 50 states from 2014 to 2024. Built for my Data Analytics for Business Managers course, with a playable state map, plain-language panels, and a color-blind-safe, dark-mode-ready design.</p>
+      <div class="tags"><span class="tag">Chart.js</span><span class="tag">Data Storytelling</span><span class="tag">Accessibility</span></div>
+    </div>
+    <div>
+      <div class="tiles" id="tiles" aria-hidden="true"></div>
+      <div class="mini">
+        <div><span class="n" data-count="50">0</span><span class="l">States</span></div>
+        <div><span class="n" data-count="11">0</span><span class="l">Years of data</span></div>
+        <div><span class="n" data-count="6">0</span><span class="l">Views</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="live agent reveal" style="margin-top:16px">
+    <div class="live-bar"><i></i><i></i><i></i><span class="url"><span class="pulse"></span>Agent Operations Dashboard · built with Claude Code · runs locally</span><span class="tagnote">Preview</span></div>
+    <div class="ag-body">
+      <div class="ag-tabs" role="tablist"><button class="on" data-t="0">Cost &amp; value</button><button data-t="1">Mistakes log</button><button data-t="2">Requests</button></div>
+      <div class="ag-pane on" data-p="0">
+        <div class="ag-stats three"><div><span class="n" data-count="10530" data-prefix="$">0</span><span class="l">Value of work replaced (est.)</span></div><div><span class="n" data-count="40" data-prefix="$">0</span><span class="l">AI plan cost (est.)</span></div><div><span class="n" data-count="262" data-suffix="×">0</span><span class="l">Return on AI spend</span></div></div>
+        <div class="ag-bars"><label>117 hours at $90/hr = $10,530 (est.)</label><div class="vt"><i data-w="100"></i></div><label>AI spend, about $40 (est.)</label><div class="vt"><i class="sm" data-w="2"></i></div></div>
+      </div>
+      <div class="ag-pane" data-p="1">
+        <div class="ring"><svg viewBox="0 0 120 120" width="150" height="150"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(244,245,252,.12)" stroke-width="12"/><circle class="rg" cx="60" cy="60" r="50" fill="none" stroke="#5fd38a" stroke-width="12" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)"/></svg><div class="rc"><b>22</b><span>logged, each fixed</span></div></div>
+        <p class="ag-note">Every mistake the agent makes is logged with its cause and fix, so the same one does not come back.</p>
+      </div>
+      <div class="ag-pane" data-p="2">
+        <div class="kan"><div><b>Requested</b><i></i><i></i></div><div><b>In progress</b><i></i></div><div><b>Done</b><i></i><i></i><i></i></div><div><b>Reviewed</b><i></i><i></i></div></div>
+        <p class="ag-note">Requests and deadlines move through a tracker, and monthly reviews compare cost with value.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="agrid">
+    <div class="ai-card reveal">
+      <div class="wc-ind">Agentic AI · Discord Community</div>
+      <h3>PM Job Board Agent</h3>
+      <div class="flow">
+        <span class="s">Fetch</span><span class="a" style="--d:0s">→</span><span class="s">Skip repeats</span><span class="a" style="--d:.3s">→</span><span class="s">AI summary</span><span class="a" style="--d:.6s">→</span><span class="s">Discord</span>
+      </div>
+      <div class="jb-status" id="jb-status">Checking employer career pages…</div>
+      <p>Pulls project management openings straight from employer career systems, skips anything already posted, and has AI write a short take on each one before posting to my Discord community. It only posts when something is new.</p>
+      <div class="tags"><span class="tag">Discord Bot</span><span class="tag">GitHub Deployment</span><span class="tag">Greenhouse</span><span class="tag">Lever</span><span class="tag">Workable</span></div>
+      <div class="feat"><span>Duplicate-free</span><span>Employer-direct</span><span>AI-written take</span><span>Posts only when new</span></div>
+    </div>
+    <div class="ai-card reveal" style="--d:.1s">
+      <div class="wc-ind">AI Governance · AI FinOps</div>
+      <h3>Agent Operations Dashboard</h3>
+      <div class="mini" style="margin-bottom:18px">
+        <div><span class="n" data-count="10530" data-prefix="$">0</span><span class="l">Value delivered (est.)</span></div>
+        <div><span class="n" data-count="262" data-suffix="×">0</span><span class="l">Est. return on plan cost</span></div>
+        <div><span class="n" data-count="22">0</span><span class="l">Mistakes logged, each fixed</span></div>
+      </div>
+      <p>I manage my AI agent like a team member, and I run its spend like a FinOps practice. The dashboard tracks requests and deadlines, logs every mistake with a fix, and measures AI spend against the value of the work it replaces, so every dollar has a return I can show.</p>
+      <div class="feat"><span>Requests tracker</span><span>Mistakes log</span><span>Feedback loop</span><span>Monthly reviews</span><span>AI FinOps</span><span>Cost per task</span><span>Spend vs. value</span><span>ROI tracking</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact" id="impact">
+  <div class="label">Impact Work</div>
+  <h2 class="title">Built from <em>purpose</em></h2>
+  <div class="igrid">
+    <div class="ic reveal"><span class="sym">◈</span><h3>MOGUL AXIS</h3><div class="sb">Founder · Registered Nonprofit</div><p>A workforce program for high school students who need real, industry-recognized experience. Workshops in UX/UI, marketing, social media, and design, in partnership with Miami-Dade County Public Schools.</p><div class="row"><div><span class="n" data-count="20" data-suffix="+">0</span><span class="l">Students served</span></div><div><span class="n" data-count="3">0</span><span class="l">Years of programs</span></div></div></div>
+    <div class="ic reveal" style="--d:.1s"><span class="sym">◎</span><h3>PM Community</h3><div class="sb">Discord community · PM job board</div><p>A community for people breaking into or growing in project management, with vetted job listings, resources, and honest conversation about the field.</p><div class="row"><div><span class="n">Daily</span><span class="l">Vetted job listings</span></div></div></div>
+    <div class="ic reveal" style="--d:.2s"><span class="sym">◇</span><h3>Educator Roots</h3><div class="sb">6 years · Florida and Georgia K-12</div><p>Teaching is stakeholder management at scale. I hold a Master's in Career and Technical Education from Concordia University.</p><div class="row"><div><span class="n" data-count="6">0</span><span class="l">Years teaching</span></div><div><span class="n">M.Ed</span><span class="l">Career and Technical Ed</span></div></div></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="label">Skills & Tools</div>
+  <h2 class="title">What I bring to <em>every engagement</em></h2>
+  <div class="sk-grid" id="skills-grid"></div>
+</section>
+
+<!-- EDUCATION -->
+<section class="edu" id="education">
+  <div class="label">Education & Certifications</div>
+  <h2 class="title">Always <em>investing</em> in the craft</h2>
+  <div class="edu-grid">
+    <div>
+      <div class="prog reveal"><h3>MBA, University of South Florida</h3><div class="sm">Muma College of Business · Jan 2026 – Expected Dec 2027</div><div class="ptrk"><i id="mba-fill"></i></div><div class="pmeta"><span>Jan 2026</span><span id="mba-pct"></span><span>Dec 2027</span></div>
+        <div class="terms"><div><b>Spring 2026</b><span>Marketing Management</span><span>Management Information Systems</span><span>Operations Management &amp; Quality Enhancement</span></div><div><b>Summer 2026</b><span>Managerial Decision Analysis</span><span>Data Management &amp; Analysis</span></div><div><b>Fall 2026</b><span>Data Analytics for Business Managers</span><span>Accounting Concepts for Managers</span><span>Social, Ethical &amp; Legal Systems</span><span>Financial Management</span></div></div><div class="gpa">3.95 cumulative GPA through Summer 2026</div></div>
+      <div class="prog reveal" style="--d:.1s"><h3>M.Ed, Career and Technical Education</h3><div class="sm">Concordia University · Completed</div></div>
+    </div>
+    <div class="reveal" style="--d:.1s">
+      <div class="cert">PMI Project Management Professional (PMP)<small>Exp. Oct 2028</small></div>
+      <div class="cert">Asana AI for Work<small>2026</small></div>
+      <div class="cert">Asana, Portfolio & Workflow Management<small>2026</small></div>
+      <div class="cert">USF Lean Six Sigma Green Belt Course<small>2026</small></div>
+      <div class="cert">PMI Generative AI Overview for Project Managers<small>2024</small></div>
+      <div class="cert">PMI Practical Applications of Generative AI<small>2024</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta" id="resume">
+  <h2>Ready to see the full <em>picture?</em></h2>
+  <a href="https://drive.google.com/file/d/1n4iDgOqjkemiwA0iGAlW955htqDieJ5W/view?usp=sharing" target="_blank" rel="noopener" class="btn-w">View Resume</a>
+</div>
+
+<section class="contact" id="contact">
+  <div class="label">Contact</div>
+  <h2>Let's solve<br>something <em>together</em></h2>
+  <p>Available for Senior TPM roles, contract engagements, and consulting conversations. Florida-based, open to remote opportunities nationwide.</p>
+  <div class="clinks">
+    <a href="http://www.linkedin.com/in/laurapaul819" class="cl p" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    <a href="mailto:lpaul243@gmail.com" class="cl">lpaul243@gmail.com</a>
+  </div>
+</section>
+
+<footer><span class="fn">Laura Paul, PMP</span><span>© 2026 · Senior Technical Project Manager</span></footer>
+
+<script>
+(function(){
+var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- helpers ---------- */
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+
+/* ---------- marquee ---------- */
+var names=['Forbes','Stanford','Edelman Financial Engines','Florida Virtual School','QGenda','KHM Agency'];
+var mq=$('#marquee'), html='';
+for(var k=0;k<2;k++){names.forEach(function(n){html+='<span>'+n+'</span><i>✦</i>'})}
+mq.innerHTML=html;
+
+/* ---------- count-up ---------- */
+function countUp(el){
+  var end=parseFloat(el.dataset.count), pre=el.dataset.prefix||'', suf=el.dataset.suffix||'';
+  if(isNaN(end)) return;
+  if(reduce){el.textContent=pre+end.toLocaleString()+suf;return}
+  var t0=null, dur=1500;
+  function tick(ts){
+    if(!t0)t0=ts;
+    var p=Math.min((ts-t0)/dur,1), e=1-Math.pow(1-p,3);
+    el.textContent=pre+Math.round(end*e).toLocaleString()+suf;
+    if(p<1)requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ---------- data: industry donut ---------- */
+var inds=[
+ ['Healthcare tech',22,'#FF5A36'],['EdTech',20,'#FFC24B'],['Financial services',16,'#12C3A0'],
+ ['Media & publishing',12,'#363D66'],['Agency / web',12,'#FF7F5F'],['Small business',10,'#7A82A6'],['Nonprofit',8,'#7B5CFF']
+];
+var donut=$('#donut'), leg=$('#donut-legend'), R=74, C=2*Math.PI*R, off=0, arcs=[];
+inds.forEach(function(d,i){
+  var len=C*d[1]/100;
+  var c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  c.setAttribute('cx',100);c.setAttribute('cy',100);c.setAttribute('r',R);
+  c.setAttribute('stroke',d[2]);
+  c.setAttribute('stroke-dasharray',len+' '+(C-len));
+  c.setAttribute('stroke-dashoffset',len);
+  c.dataset.final=-off; c.dataset.len=len;
+  donut.appendChild(c); arcs.push(c); off+=len;
+  var l=document.createElement('div'); l.className='lg';
+  l.innerHTML='<i style="background:'+d[2]+'"></i><span>'+d[0]+'</span><b>'+d[1]+'%</b>';
+  l.addEventListener('mouseenter',function(){arcs.forEach(function(a,j){a.style.opacity=j===i?1:.25})});
+  l.addEventListener('mouseleave',function(){arcs.forEach(function(a){a.style.opacity=1})});
+  leg.appendChild(l);
+});
+function drawDonut(){arcs.forEach(function(c,i){setTimeout(function(){c.setAttribute('stroke-dashoffset',c.dataset.final)},reduce?0:i*120)})}
+
+/* ---------- bar helpers ---------- */
+function hbar(parent,label,pct,value,cls,lite,liteAt){
+  var r=document.createElement('div'); r.className='hbar';
+  r.innerHTML='<span>'+label+'</span><div class="trk">'+(lite?'<div class="fl lite" data-w="'+pct+'"></div>':'')+'<div class="fl '+(cls||'')+'" data-w="'+(lite?liteAt:pct)+'"></div></div><span class="v">'+value+'</span>';
+  parent.appendChild(r);
+}
+var vb=$('#value-bars');
+hbar(vb,'Edelman',100,'~$3.1M');
+hbar(vb,'Stanford',32,'$1M+');
+hbar(vb,'QGenda',32,'~$1M');
+hbar(vb,'KHM Agency',13,'$395K+ scoped (4 builds)');
+var sb=$('#scale-bars');
+hbar(sb,'Edelman',100,'25–30 campaigns','',true,83);
+hbar(sb,'Stanford',67,'20 migrations');
+hbar(sb,'QGenda',53,'16 workstreams');
+hbar(sb,'FLVS',33,'8–10 projects','',true,27);
+hbar(sb,'KHM Agency',17,'5+ site builds');
+function growBars(root){$$('.fl',root).forEach(function(f,i){setTimeout(function(){f.style.width=f.dataset.w+'%'},reduce?0:i*90)})}
+
+/* ---------- gantt ---------- */
+var T0=2019*12, T1=2028*12, SPAN=T1-T0;
+function mo(y,m){return y*12+(m-1)-T0}
+var rows=[
+ {n:'KHM Agency',r:'Web Project Manager',s:[2026,2],e:[2026,8],c:'',t:'Feb – Aug 2026 · Contract',b:['Managed 5+ concurrent website builds for tourism organizations with 50K–200K annual digital visitors, from six-month rebuilds to two-week-sprint retainer sites.','Ran hybrid Waterfall and Agile delivery in Asana: requirements, design approvals, content migration, QA, and go-live, plus weekly scrums and biweekly sprint reviews.','Spotted a gap in how requests were prioritized and built a sprint planning framework and PM onboarding documentation to close it.','Scoped four builds totaling $395K+ in proposed project value.'],f:'Formerly Madden Media'},
+ {n:'QGenda',r:'Implementation Project Manager',s:[2025,9],e:[2026,2],c:'',t:'Sep 2025 – Feb 2026 · Contract',b:['Led SaaS implementations for up to 1,000+ users across multi-site deployments, with up to 16 workstreams.','Coordinated ERP, timekeeping, and operational system integrations.','Tracked project health, milestones, and burn rate in Salesforce TaskRay with executive KPI reporting.']},
+ {n:'Forbes',r:'Implementation Project Manager',s:[2025,3],e:[2025,5],c:'',t:'Mar – May 2025 · Contract',b:['Automated a manual contract process for 2,000+ contributors and reached a 97% completion rate.','Built an ROI case with Finance showing an 80% efficiency gain.','Doubled first-week completion from 40% to 80%.']},
+ {n:'Florida Virtual School',r:'IT Project Manager, Enterprise PMO',s:[2023,12],e:[2024,6],c:'',t:'Dec 2023 – Jun 2024 · Contract',b:['Led 8–10 concurrent projects across Salesforce, Workday, and Microsoft.','Took a Microsoft AI chatbot from testing and security review to go-live.','Produced PMO charters, RAID logs, and executive dashboards.']},
+ {n:'Edelman Financial Engines',r:'Marketing Project Manager',s:[2023,9],e:[2024,8],c:'',t:'Sep 2023 – Aug 2024 · Contract',b:['Ran 25–30 concurrent campaigns across marketing automation, CRM, CMS, and digital signage.','Led a team of 7+ across marketing, creative, IT, compliance, and QA.','Helped the PMO sort sprint-eligible work from waterfall projects.']},
+ {n:'Stanford University',r:'Project Manager, University IT',s:[2022,11],e:[2023,7],c:'',t:'Nov 2022 – Jul 2023 · Contract',b:['Directed a $1M+ migration of 20 departments from Avaya to Cisco UCCE.','Managed department budgets of $50K+ each.','Tracked multi-vendor delivery in Smartsheet through hypercare.']},
+ {n:'SMASH',r:'Project Manager / Scrum Master',s:[2021,6],e:[2022,7],c:'',t:'Jun 2021 – Jul 2022 · Contract',b:['Led design sprints with college intern teams.','Delivered a data visualization dashboard and a mobile app prototype.','Ran standups, planning, and retrospectives while mentoring students.']},
+ {n:'LOLA MGMT',r:'Project Manager & Business Strategist',s:[2019,1],e:[2022,12],c:'',t:'2019 – 2022',b:['Boutique project management and business development consultancy for small businesses.','Launch strategy, SOPs, marketing systems, and web presence.','Clients included La Vita Alche and NuLyf Lounge.']},
+ {n:'Florida & Georgia Schools',r:'Educator',s:[2019,1],e:[2021,5],c:'sage',t:'2015 – 2021 · chart shows the 2019–2021 transition',b:['Taught for six years in Florida and Georgia before moving into project management.','Classroom work built the core of the PM toolkit: stakeholder management, planning under constraints, and clear communication with non-experts.','Earned a Master\'s in Career and Technical Education from Concordia University, then pivoted into IT project management.']},
+ {n:'MOGUL AXIS',r:'Founder · Nonprofit',s:[2022,6],e:[2024,8],c:'gold',t:'2022 – 2024 programs · Still active',b:['Registered nonprofit workforce program for high school students.','Served 20+ students, who earned certifications through workshops and trainings.','Partnered with Miami-Dade County Public Schools.']},
+ {n:'USF Muma College of Business',r:'MBA Program',s:[2026,1],e:[2027,12],c:'ink',t:'Jan 2026 – Expected Dec 2027',b:['Full-time MBA at the Muma College of Business, 3.95 cumulative GPA through Summer 2026.','Coursework so far: Marketing Management, Management Information Systems, Operations Management and Quality Enhancement, Managerial Decision Analysis, Data Management and Analysis, Data Analytics for Business Managers, Accounting Concepts for Managers, Social, Ethical, and Legal Systems, and Financial Management.','Applied it by building the COVID Life Dashboard for the analytics course.']}
+];
+var g=$('#gantt'), yrs=$('#years');
+for(var y=2019;y<=2027;y++){var sp=document.createElement('span');sp.style.left=((mo(y,1)+6)/SPAN*100)+'%';sp.textContent=y;yrs.appendChild(sp)}
+var detail=$('#detail'), btns=[];
+function showDetail(i){
+  var d=rows[i];
+  detail.classList.remove('swap'); void detail.offsetWidth; detail.classList.add('swap');
+  detail.innerHTML='<div><h3>'+d.n+'</h3><div class="role">'+d.r+'</div><div class="when">'+d.t+(d.f?' · '+d.f:'')+'</div></div><ul>'+d.b.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';
+  btns.forEach(function(b,j){b.classList.toggle('on',j===i)});
+}
+rows.forEach(function(d,i){
+  var b=document.createElement('button'); b.className='grow'; b.type='button';
+  var left=mo(d.s[0],d.s[1])/SPAN*100, w=(mo(d.e[0],d.e[1])+1-mo(d.s[0],d.s[1]))/SPAN*100;
+  b.innerHTML='<span class="nm">'+d.n+'<small>'+d.r+'</small></span><span class="gtrack"><span class="gbar '+d.c+'" style="left:'+left+'%;--d:'+(i*0.08)+'s" data-w="'+w+'"></span></span>';
+  b.addEventListener('click',function(){showDetail(i)});
+  g.appendChild(b); btns.push(b);
+});
+var now=new Date(), tm=mo(now.getFullYear(),now.getMonth()+1)+now.getDate()/31;
+var tl=document.createElement('div'); tl.className='today'; tl.style.left='calc(190px + (100% - 190px) * '+(tm/SPAN)+')'; g.appendChild(tl);
+showDetail(0);
+function growGantt(){$$('.gbar',g).forEach(function(b){b.style.width=b.dataset.w+'%'})}
+
+/* ---------- per-card visuals ---------- */
+var sq=$('#sq-stanford'); for(var a=0;a<20;a++){var i=document.createElement('i');i.style.setProperty('--d',(a*0.07)+'s');sq.appendChild(i)}
+var dots=$('#dots-flvs'); for(var b2=0;b2<10;b2++){var d2=document.createElement('i');d2.style.setProperty('--d',(b2*0.06)+'s');if(b2>=8)d2.className='dim';dots.appendChild(d2)}
+var cols=$('#cols-qgenda'), hs=[38,52,30,60,44,56,34,62,48,40,58,32,54,46,60,50];
+hs.forEach(function(h,idx){var c=document.createElement('i');c.dataset.h=h;c.style.setProperty('--d',(idx*0.05)+'s');cols.appendChild(c)});
+function growViz(v){
+  $$('.vtrk i',v).forEach(function(f){f.style.width=f.dataset.w+'%'});
+  $$('[data-ring]',v).forEach(function(r){r.style.strokeDashoffset=264*(1-r.dataset.ring/100)});
+  $$('.sqs,.dots',v).forEach(function(s){s.classList.add('go')});
+  $$('.cols i',v).forEach(function(c){c.style.height=c.dataset.h+'px'});
+}
+
+/* ---------- covid tiles ---------- */
+var tiles=$('#tiles'), A=[68,1,84], B=[253,231,37], seed=7;
+for(var q=0;q<36;q++){
+  seed=(seed*9301+49297)%233280; var t=seed/233280;
+  var cc=A.map(function(v,k){return Math.round(v+(B[k]-v)*t)});
+  var s=document.createElement('span'); s.style.background='rgb('+cc.join(',')+')'; s.style.setProperty('--d',(q*0.02)+'s'); tiles.appendChild(s);
+}
+
+/* ---------- skills ---------- */
+var skills=[
+ ['IT project management',['Enterprise systems implementation','Infrastructure projects','Cloud migration','Platform integration','IT service delivery','System architecture coordination']],
+ ['PMO capabilities',['Program governance','RAID logs','Executive reporting','Portfolio management','Resource planning','Vendor management','Budget and timeline accountability']],
+ ['Platforms',['Salesforce','Workday','Microsoft 365','Azure DevOps','ServiceNow','Jira','Asana','Smartsheet','Confluence']],
+ ['Integration',['API configuration','ERP integration','Data migration','Automation solutions','AWS, Azure, Cisco','SQL']],
+ ['Methodologies',['Agile / Scrum','Waterfall','SDLC','ITIL principles','Lean Six Sigma','DevOps practices']],
+ ['AI & automation',['Claude Code','Discord bot development','GitHub deployment','ATS API integration','Gmail workflow automation','AI-powered tool development']]
+];
+var sg=$('#skills-grid');
+skills.forEach(function(grp){
+  var d=document.createElement('div'); d.className='sk';
+  d.innerHTML='<h3>'+grp[0]+'</h3><div class="chips">'+grp[1].map(function(c,i){return '<span class="chip" style="--d:'+(i*0.06)+'s">'+c+'</span>'}).join('')+'</div>';
+  sg.appendChild(d);
+});
+
+/* ---------- MBA progress ---------- */
+var s0=new Date(2026,0,1), e0=new Date(2027,11,31), pct=Math.max(0,Math.min(1,(new Date()-s0)/(e0-s0)));
+$('#mba-pct').textContent=Math.round(pct*100)+'% complete';
+
+/* ---------- observers ---------- */
+function onView(el,fn,th){
+  if(!('IntersectionObserver' in window)){fn(el);return}
+  var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){fn(e.target);o.unobserve(e.target)}})},{threshold:th||.15});
+  o.observe(el);
+}
+$$('.reveal').forEach(function(el){onView(el,function(t){t.classList.add('in')},.1)});
+$$('[data-count]').forEach(function(el){onView(el,countUp,.4)});
+onView($('#steps'),function(t){t.classList.add('in')},.3);
+onView($('#donut'),drawDonut,.3);
+onView($('#value-bars'),growBars,.3);
+onView($('#scale-bars'),growBars,.3);
+onView($('#gantt'),growGantt,.2);
+onView($('#tiles'),function(t){t.classList.add('in')},.3);
+onView($('#mba-fill'),function(t){t.style.width=(pct*100)+'%'},.5);
+$$('.chips').forEach(function(c){onView(c,function(t){t.classList.add('in')},.2)});
+$$('[data-viz]').forEach(function(v){onView(v,growViz,.4)});
+
+/* ---------- agent preview + job board animation ---------- */
+(function(){
+  var tabs=$$('.ag-tabs button'), panes=$$('.ag-pane'), played=false;
+  function play(i){
+    var p=panes[i];
+    $$('.vt i',p).forEach(function(b){b.style.width='0';setTimeout(function(){b.style.width=b.dataset.w+'%'},60)});
+    var rg=$('.rg',p); if(rg){rg.style.strokeDashoffset=314;setTimeout(function(){rg.style.strokeDashoffset=0},60)}
+  }
+  tabs.forEach(function(b,i){b.addEventListener('click',function(){
+    tabs.forEach(function(x,k){x.classList.toggle('on',k===i);panes[k].classList.toggle('on',k===i)});play(i)})});
+  onView($('.live.agent'),function(){play(0)},.3);
+  var steps=$$('.jb-status').length?$$('.flow .s'):[], st=$('#jb-status');
+  var msgs=['Checking Greenhouse, Lever, and Workable…','Skipping roles already posted…','Writing a short AI take on each new role…','Posting to the Discord community.'];
+  if(steps.length&&!reduce){var k=0;setInterval(function(){steps.forEach(function(x,n){x.classList.toggle('on',n===k)});st.textContent=msgs[k];k=(k+1)%steps.length},1400)}
+  else if(st){st.textContent=msgs[3]}
+})();
+
+
+/* ---------- hero animation ---------- */
+(function(){
+  var h=$('.hero h1'), i=0;
+  function split(node){
+    Array.prototype.slice.call(node.childNodes).forEach(function(n){
+      if(n.nodeType===3){var f=document.createDocumentFragment();n.textContent.split('').forEach(function(c){var sp=document.createElement('span');sp.className='ch';sp.style.setProperty('--i',i++);sp.textContent=c===' '?'\u00a0':c;f.appendChild(sp)});n.replaceWith(f)}
+      else if(n.nodeType===1){split(n)}
+    });
+  }
+  if(h&&!reduce){h.setAttribute('aria-label',h.textContent);split(h)}
+  var words=['diagnose','design','deploy','sustain'], rot=$('#rot'), w=0;
+  if(rot&&!reduce){setInterval(function(){rot.classList.add('out');setTimeout(function(){w=(w+1)%words.length;rot.textContent=words[w];rot.classList.remove('out')},350)},2000)}
+  var hero=$('.hero'), spot=$('#spot');
+  if(hero&&spot&&!reduce){hero.addEventListener('mousemove',function(e){var bb=hero.getBoundingClientRect();spot.style.left=(e.clientX-bb.left)+'px';spot.style.top=(e.clientY-bb.top)+'px'})}
+})();
+})();
+
+</script>
+</body>
+</html>
